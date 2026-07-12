@@ -1,21 +1,39 @@
+# Web Framework
 fastapi==0.104.1
 uvicorn==0.24.0.post1
-sqlmodel==0.0.14
-passlib[argon2]==1.7.4
-pyjwt==2.8.0
-celery==5.3.6
-redis==5.0.1
-elasticsearch==8.11.0
-torch==2.1.1
-transformers==4.35.2
-sentence-transformers==2.2.2
-scikit-learn==1.3.2
-xgboost==2.0.2
-bleach==6.1.0
-structlog==23.2.0
 python-multipart==0.0.6
-requests==2.31.0
+httpx==0.28.1
+
+# Database
+sqlmodel==0.0.14
 pydantic==2.5.2
 pydantic-settings==2.1.0
+email-validator==2.3.0
+
+# Authentication
+passlib[argon2]==1.7.4
+pyjwt==2.8.0
+
+# Task Queue & Cache (optional – gracefully skipped if unavailable)
+celery==5.3.6
+redis==5.0.1
+
+# Search (optional)
+elasticsearch==8.11.0
+
+# Security
+bleach==6.1.0
+
+# Logging
+structlog==23.2.0
+
+# HTTP
+requests==2.31.0
+
+# Testing
 pytest==7.4.3
-httpx==0.25.1
+pytest-anyio==0.0.0
+
+# ── Heavy ML deps excluded from CI (installed separately when GPU is available) ──
+# torch, transformers, sentence-transformers, scikit-learn, xgboost
+# These are dynamically imported in celery_worker.py with a fallback
